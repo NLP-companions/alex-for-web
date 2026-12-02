@@ -297,10 +297,11 @@ def build(out: Path, local_pyodide: bool = False, corpus=CORPUS, cache: bool = T
     prepare(out)
     (out / ".nojekyll").write_text("", encoding="utf-8")         # first: it marks the folder as a build (`prepare`), even one stopped halfway
     lock = pyodide_lock()
-    for path in (ROOT / "alex" / "static").iterdir():
+    (out / "static").mkdir()                                     # made here, not by the first copy: the listing's order differs by system
+    for path in sorted((ROOT / "alex" / "static").iterdir()):
         if path.name != "index.html":
             (shutil.copytree if path.is_dir() else shutil.copy2)(path, out / "static" / path.name)
-    for path in (ROOT / "web").iterdir():
+    for path in sorted((ROOT / "web").iterdir()):
         if path.suffix in (".js", ".mjs", ".css"):
             shutil.copy2(path, out / "web" / path.name)
     write_package(out)

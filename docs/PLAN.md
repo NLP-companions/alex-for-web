@@ -316,7 +316,12 @@ Each step is done, tested and documented before the next one.
    * **Name, links, small screens (D28–D30):** the tab is "aLex · The Sherlock Holmes stories", the start screen says "aLex"; the help
      links to MEASURES.md in the repository; the guide and README link the desktop analyser; a small or touch screen gets a line on the
      start screen.
-   * Still to do: the first push (private), the owner's look, making it public and turning Pages on, then the measurement on the live site.
+   * **First push 2026-12-02:** commit `297f4c9` (190 files, everything up to here) to `main` of the private repository; the full suite
+     passed before it. Still to do: the owner's look, making it public and turning Pages on (Source: GitHub Actions), a deploy (Actions →
+     deploy → Run workflow), then the measurement on the live site.
+   * **First deploy failed** (on GitHub's Linux runner): the build copied `alex/static/` in the file system's order, and there `app.css`
+     came before `js/`, so `site/static/` didn't exist yet. The build now makes the folder first and copies in sorted order, so the Mac
+     takes the same order as Linux.
 
 ## 9. Open questions
 
