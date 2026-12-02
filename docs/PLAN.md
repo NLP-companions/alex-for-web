@@ -7,12 +7,9 @@ not changed by it.
 
 This file records what was decided, why, how the site will work, and the order of work. Update it as decisions are made.
 
-Status (2026-12-02): design agreed; **step 1 (the trial) done: go** (section 7); **step 2 (the fork) done** (section 10); **step 3 (the
-bridge) done**: the analyser's page runs in the browser with no server; **step 4 (the corpus build) done**: the site opens on the 60 Holmes
-books with your curated work; **step 5 (the website edition) done**: no workspaces, folders or import, a start screen, the visit notice,
-scipy and scikit-learn after the start; **step 6 (sound) done**: CMU's dictionary data instead of the GPL wrapper, fetched when first
-needed; **step 7 (tests and docs) done**: a guide for visitors, the docs brought up to date, the help linked to MEASURES.md, the built
-site tested in a simulated browser. Next: step 8, publish.
+Status (2026-12-02): **all eight steps done; the site is live at <https://nlp-companions.github.io/alex-for-web/>.** The trial (step 1,
+section 7), the fork (2, section 10), the bridge (3), the corpus build (4), the website edition (5), sound (6), tests and docs (7) and
+publishing (8) are described in section 8; the decisions are D1–D30 in section 1.
 
 ---
 
@@ -305,8 +302,8 @@ Each step is done, tested and documented before the next one.
      emptied them, so the corpus wouldn't unpack ("not empty") and one was shipped as a data file. `importzip.unpack` now treats a folder
      holding only such files as empty, the build leaves them out of the data (`build.is_data`), and a build stopped halfway is recognised
      by its `.nojekyll` (written first), so the next build may replace it.
-8. **Publish.** GitHub repo, Actions workflow that builds and deploys to Pages, the full 60-book measurement on the live site.
-   Under way (D24–D30):
+8. **Publish. Done 2026-12-02: live at <https://nlp-companions.github.io/alex-for-web/>.** GitHub repo, Actions workflow that builds and deploys to Pages, the full 60-book measurement on the live site.
+   What was built and found (D24–D30):
    * **Versions (D25):** `build.site_version` hashes the site's files; every address the page loads carries `?v=<version>`, the worker's
      too; `boot.mjs` stops a page older than the site, and the start screen offers a Reload into the new version. Checked in the browser
      pane with a manifest of another version.
@@ -322,6 +319,18 @@ Each step is done, tested and documented before the next one.
    * **First deploy failed** (on GitHub's Linux runner): the build copied `alex/static/` in the file system's order, and there `app.css`
      came before `js/`, so `site/static/` didn't exist yet. The build now makes the folder first and copies in sorted order, so the Mac
      takes the same order as Linux.
+   * **The live site, measured 2026-12-02** in the browser pane on this Mac (Chromium), all 60 books selected:
+     * GitHub Pages serves every file with `cache-control: max-age=600`; it gzips the page and scripts itself, and the data files arrive
+       as the build gzipped them. The live manifest has the build's version, 422 data files, 360 of them fetched only for an export.
+     * **Ready** 9.5 s after opening on the first visit, 8.1 s on the next (from the browser's cache). Most of it is Python starting and
+       reading the parse cache, not the download.
+     * **Pages** (time until the page stops changing, over 60 books, the first time each is opened): Library 2.5 s, Entities 0.4 s,
+       Holmes's page (linked across all 60 books, 22,278 mentions) 4.8 s, Network 3.8 s, Who speaks 2.3 s, How they speak 2.1 s, Word list
+       1.9 s, N-grams 2.4 s, Stylometry 3.1 s, Sound and rhythm figures 10.2 s (the dictionary fetched, every book tallied), Sentiment
+       6.4 s, Entity Links 1.8 s, Settings 2.4 s; the rest (Compare, Described as, Speech verbs, Conversations, Quotes, Concordance,
+       Keywords, Topics, Style, Cadences, Runs, Arcs, Over the book, Statistics, Read, Narrators) under 0.5 s, most of them because they wait
+       for a choice. 29 pages, no errors.
+     * **Export** of *A Study in Scarlet*: a 1.3 MB zip in 0.9 s, with the book's real files fetched from Pages.
 
 ## 9. Open questions
 

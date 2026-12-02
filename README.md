@@ -5,8 +5,9 @@ It opens on a fixed corpus (the Sherlock Holmes canon, with the owner's links, t
 code in the visitor's browser (Pyodide), so nothing has to be installed. Laptops and desktops only. Visitors see it as "aLex"; the
 [user guide](docs/guide.md) is written for them.
 
-**Status:** steps 1–7 of 8 done, step 8 (publishing) under way. The analyser's page runs in the browser with no server, on the 60 Holmes
-books with the owner's curated work; every route answers as the desktop analyser's does. The design, the decisions, the measurements and
+**Status:** live since 2026-12-02. The analyser's page runs in the browser with no server, on the 60 Holmes books with the owner's
+curated work; every route answers as the desktop analyser's does. On the live site it is ready about 9 seconds after opening (8 on a
+later visit), and most pages answer within a few seconds over all 60 books. The design, the decisions, the measurements and
 the order of work are in [docs/PLAN.md](docs/PLAN.md).
 
 ## How it works
