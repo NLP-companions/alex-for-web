@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alex-web"                # a fork of alex-booknlp-analyser (docs/PLAN.md); its own name, so it never replaces the analyser when installed
+dynamic = ["version"]
+description = "aLex web: the aLex BookNLP analyser as a website (GitHub Pages), running its Python in the browser with Pyodide."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "alex/data/cmudict/LICENSE"]     # the CMU Pronouncing Dictionary has its own (BSD-style) licence
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "networkx>=2.8",
+    "vaderSentiment",
+    "scikit-learn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]       # httpx: FastAPI's test client
+
+[project.scripts]
+alex = "alex.app:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "alex.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["alex*"]
+
+[tool.setuptools.package-data]
+alex = ["static/**/*", "data/cmudict/*"]     # the page, and the CMU Pronouncing Dictionary's data (alex/data/cmudict/README.md)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]     # "." first: the tests use THIS copy's `alex` even where the analyser is installed (tests/test_fork.py checks); `fixture` is in tests/
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+]

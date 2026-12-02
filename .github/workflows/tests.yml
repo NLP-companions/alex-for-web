@@ -1,0 +1,42 @@
+# aLex web: the whole test suite, the Pyodide tests included (docs/PLAN.md D26). A pass on main starts deploy.yml.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-node@v4          # the browser tests run the page in jsdom; Pyodide runs under Node.js
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tests/js/package-lock.json
+      - name: Install aLex and the test tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          npm ci --prefix tests/js
+      - uses: actions/cache@v4               # Pyodide's files (about 40 MB), kept between runs: its version is in build.py
+        with:
+          path: .cache
+          key: pyodide-${{ hashFiles('build.py') }}
+          restore-keys: pyodide-
+      - name: Fetch Pyodide, for the tests that run the analyser in it (test_web_pyodide.py)
+        run: python build.py --fetch-only
+      - name: Run the tests
+        run: pytest

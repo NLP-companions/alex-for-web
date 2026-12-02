@@ -1,0 +1,30 @@
+/* aLex web: the website's own parts of the page (web/bridge.js), in the analyser's design language (alex/static/app.css, docs/DESIGN.md):
+   its colour variables, so both themes follow; its type (--serif for the name, --sans for the rest); 6–10 px corners.
+
+   #webBoot     the start screen (docs/PLAN.md D18): covers the page until the analyser is ready, then fades out
+   #webVisit    the visit notice (D17): a slim line under the top bar, on every visit, until closed */
+
+/* ---------- the start screen ---------- */
+#webBoot { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: var(--bg); color: var(--ink); transition: opacity .35s ease; }
+#webBoot.done { opacity: 0; pointer-events: none; }
+#webBoot .card { width: min(520px, 100%); padding: 28px 32px 24px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px;
+  box-shadow: 0 14px 34px -14px var(--shadow-lg); }
+#webBoot .name { margin: 0; font: 700 13px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+#webBoot h1 { margin: 10px 0 8px; font: 600 26px/1.2 var(--serif); }
+#webBoot .lede { margin: 0 0 22px; color: var(--muted); }
+#webBoot .bar { height: 6px; border-radius: 6px; background: var(--rule-soft); overflow: hidden; }
+#webBoot .bar > div { height: 100%; width: 0; background: var(--accent); border-radius: 6px; transition: width .3s ease; }
+#webBoot .step { margin: 10px 0 0; min-height: 1.45em; font-size: 13px; }
+#webBoot .note { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--rule-soft); font-size: 12.5px; color: var(--muted); }
+#webBoot.failed .bar > div { background: var(--warn); }
+#webBoot.failed .step { color: var(--warn); }
+#webBoot .again { margin-top: 14px; }
+#webBoot .note.small-screen { color: var(--warn); }          /* D30: a phone or small tablet */
+
+/* ---------- the visit notice ---------- */
+#webVisit { display: flex; align-items: center; gap: 10px; padding: 7px 14px; font-size: 13px; background: var(--accent-soft);
+  border-bottom: 1px solid var(--rule); color: var(--ink); }
+#webVisit p { margin: 0; flex: 1 1 auto; }
+#webVisit button { flex: none; border: 0; background: none; padding: 0 4px; font-size: 16px; line-height: 1; color: var(--muted); cursor: pointer; }
+#webVisit button:hover { color: var(--ink); }

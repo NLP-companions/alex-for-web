@@ -1,0 +1,24 @@
+# from the analyser (fork point 221a49b)
+.DS_Store
+alex-data/
+__pycache__/
+.claude/
+.pytest_cache/
+node_modules/
+*.tmp
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+*.zip
+
+# aLex web
+# the built website (made by build.py, published by GitHub Actions)
+site/
+# the step 1 trial: throwaway
+spike/
+# downloads kept by build.py (Pyodide, wheels)
+.cache/
+# the corpus the site is built from (export_corpus.py) is kept in the repository
+!corpus/holmes.zip
